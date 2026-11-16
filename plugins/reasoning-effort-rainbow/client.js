@@ -205,6 +205,8 @@ window.__ModuleLoader__.load({
       const openTimer = useRef(null)
       const errorTimer = useRef(null)
       const pointerFocusRef = useRef(false)
+      /** lostpointercapture 兜底监听的清理函数。 */
+      const pendingCancelCleanup = useRef(null)
 
       useEffect(() => {
         mountedRef.current = true
@@ -213,6 +215,9 @@ window.__ModuleLoader__.load({
           if (closeTimer.current !== null) clearTimeout(closeTimer.current)
           if (openTimer.current !== null) clearTimeout(openTimer.current)
           if (errorTimer.current !== null) clearTimeout(errorTimer.current)
+          const pending = pendingCancelCleanup.current
+          pendingCancelCleanup.current = null
+          if (pending !== null) pending()
         }
       }, [])
 
@@ -265,9 +270,13 @@ window.__ModuleLoader__.load({
 
       const scheduleClose = useCallback(() => {
         clearCloseTimer()
+        // 拖动中（或刚松手还没提交）不允许任何定时收起：指针拖出面板外时
+        // 面板要一直跟着，直到松手之后才按位置决定收不收。
+        if (draggingRef.current) return
         closeTimer.current = setTimeout(() => {
           closeTimer.current = null
           if (!mountedRef.current) return
+          if (draggingRef.current) return
           setHoverChip(false)
           setHoverPanel(false)
         }, 260)
@@ -353,9 +362,16 @@ window.__ModuleLoader__.load({
         setDragRatio(at)
       }, [ratioFromPointer])
 
-      const onTrackPointerUp = useCallback((event) => {
+      /**
+       * 松手（或拖动被取消）后把拖动状态整体收干净。
+       * 只有「真的结束了拖动」才收敛面板位置：指针停在胶囊/面板外才收起，
+       * 拖出去又拖回来再松手的情况保持不变。
+       * @param event - 结束事件；缺省表示没有指针位置可判断。
+       * @param opts - commit 为 true 时提交吸附后的档位。
+       */
+      const finishDrag = useCallback((event, commitValue) => {
         if (!draggingRef.current) return
-        const at = movedRef.current ? ratioFromPointer(event.clientX) : dragRatioRef.current
+        const at = movedRef.current && event ? ratioFromPointer(event.clientX) : dragRatioRef.current
         const snapped = snapRatio(at === null || at === undefined ? 0 : at)
         const index = Math.round(snapped * Math.max(0, lastIndex))
         draggingRef.current = false
@@ -363,8 +379,13 @@ window.__ModuleLoader__.load({
         movedRef.current = false
         setDragging(false)
         setDragRatio(null)
-        try { event.currentTarget.releasePointerCapture(event.pointerId) } catch { /* 已释放 */ }
-        const under = typeof document.elementFromPoint === 'function'
+        const pending = pendingCancelCleanup.current
+        pendingCancelCleanup.current = null
+        if (pending !== null) pending()
+        if (event && event.currentTarget && event.pointerId !== undefined) {
+          try { event.currentTarget.releasePointerCapture(event.pointerId) } catch { /* 已释放 */ }
+        }
+        const under = event && typeof document.elementFromPoint === 'function'
           ? document.elementFromPoint(event.clientX, event.clientY)
           : null
         const inside = under && typeof under.closest === 'function'
@@ -375,16 +396,34 @@ window.__ModuleLoader__.load({
           setHoverPanel(false)
           setForcedOpen(false)
         }
-        commit(index)
+        if (commitValue) commit(index)
       }, [commit, lastIndex, ratioFromPointer, snapRatio])
 
+      const onTrackPointerUp = useCallback((event) => {
+        finishDrag(event, true)
+      }, [finishDrag])
+
+      // 指针扫到面板外侧的圆角（track 之外的兄弟元素）时 capture 会丢。
+      // 拖动中不能据此取消：真实结束只认 window 上的 pointerup / pointercancel；
+      // 拖回来后 window 监听继续接管 move，直到松手。
+      // 但捕获确实已经丢了，之后 track 上的 up 收不到，所以这里挂一次性 window 兜底。
       const onTrackPointerCancel = useCallback(() => {
-        draggingRef.current = false
-        dragRatioRef.current = null
-        movedRef.current = false
-        setDragging(false)
-        setDragRatio(null)
-      }, [])
+        if (!draggingRef.current) return
+        const onUp = (event) => {
+          finishDrag(event, true)
+        }
+        const onCancel = (event) => {
+          finishDrag(event, false)
+        }
+        window.addEventListener('pointerup', onUp, true)
+        window.addEventListener('pointercancel', onCancel, true)
+        const previous = pendingCancelCleanup.current
+        pendingCancelCleanup.current = () => {
+          window.removeEventListener('pointerup', onUp, true)
+          window.removeEventListener('pointercancel', onCancel, true)
+          if (previous !== null) previous()
+        }
+      }, [finishDrag])
 
       const onKeyDown = useCallback((event) => {
         if (lastIndex < 0) return
@@ -419,6 +458,17 @@ window.__ModuleLoader__.load({
         }
         document.addEventListener('pointerdown', onPointerDown, true)
         return () => document.removeEventListener('pointerdown', onPointerDown, true)
+      }, [expanded])
+
+      // 面板收起时，拖动状态一并清掉，避免下一次展开带着上一次的 dragging 标记。
+      useEffect(() => {
+        if (expanded) return
+        draggingRef.current = false
+        dragRatioRef.current = null
+        movedRef.current = false
+        const pending = pendingCancelCleanup.current
+        pendingCancelCleanup.current = null
+        if (pending !== null) pending()
       }, [expanded])
 
       // 面板贴着胶囊上方浮出；上方放不下就翻到下方。
