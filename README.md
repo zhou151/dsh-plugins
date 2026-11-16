@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [推理强度彩虹控件](plugins/reasoning-effort-rainbow/README.md) | 在 composer 模型选择器左侧独立控制推理强度，收起态只显示当前档位，悬浮展开无级滑动变阻器 | `plugins/reasoning-effort-rainbow` |
 | [悬浮任务清单](plugins/task-board/README.md) | 把 agent 的 todo 清单固定在会话右上角，悬浮卡片 / 收起胶囊，跟随黑白主题 | `plugins/task-board` |
+| [阿里云错峰倍率](plugins/offpeak-models/README.md) | 在模型菜单里标出阿里云 Token Plan 模型的 Credits 倍率与错峰价，并给一条每秒刷新的「多久进入错峰」倒计时 | `plugins/offpeak-models` |
 
 ## 安装某个插件
 

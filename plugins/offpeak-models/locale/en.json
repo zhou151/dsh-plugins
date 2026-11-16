@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Alibaba Cloud off-peak rates",
+    "description": "Adds a Credits multiplier to Alibaba Cloud Token Plan models in the composer model menu: models with an off-peak price get a green leaf marker and the discounted multiplier, and a once-per-second countdown shows how long until the 22:00–08:00 (UTC+8) off-peak window starts or ends. Display only: it never changes the selected model, sends no requests, and does not read or write the session. The rate table and window live at the top of client.js; edit them for your plan and refresh the page.",
+    "detail": "docs/DETAIL.md"
+  }
+}

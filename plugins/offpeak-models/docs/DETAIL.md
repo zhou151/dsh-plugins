@@ -1,0 +1,1 @@
+![The model menu with the off-peak countdown row on top, leaf-marked off-peak rates in each model row, and a close-up of one row](preview.svg)

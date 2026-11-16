@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect x="0" y="0" width="640" height="300" fill="#f4f4f8"/>
+
+  <!-- 模型菜单卡片 -->
+  <rect x="56" y="26" width="300" height="248" rx="12" fill="#ffffff" stroke="#e6e6ee"/>
+
+  <!-- 错峰倒计时条 -->
+  <rect x="68" y="38" width="276" height="44" rx="9" fill="#e9f6ee"/>
+  <circle cx="86" cy="60" r="6.2" fill="none" stroke="#199a55" stroke-width="1.6"/>
+  <path d="M86 56.4V60l3 1.9" fill="none" stroke="#199a55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="100" y="52" width="60" height="6.5" rx="3.25" fill="#14854a"/>
+  <rect x="100" y="63" width="104" height="4.5" rx="2.25" fill="#a9d3ba"/>
+  <rect x="244" y="52" width="44" height="7" rx="3.5" fill="#14854a"/>
+  <rect x="294" y="53.5" width="26" height="4.5" rx="2.25" fill="#72b48f"/>
+
+  <!-- 当前选中行 -->
+  <rect x="68" y="94" width="276" height="32" rx="8" fill="#f3f3f7"/>
+
+  <!-- 模型行 1：有错峰价 -->
+  <rect x="80" y="102" width="72" height="7" rx="3.5" fill="#33333d"/>
+  <rect x="160" y="100" width="30" height="11" rx="5" fill="#dcefe4"/>
+  <rect x="168" y="104" width="14" height="3.2" rx="1.6" fill="#5aa87c"/>
+  <circle cx="252" cy="106" r="4.6" fill="#2f9e63"/>
+  <rect x="262" y="102.5" width="24" height="7" rx="3.5" fill="#c9c9d3"/>
+  <rect x="294" y="102.5" width="20" height="7" rx="3.5" fill="#199a55"/>
+
+  <!-- 模型行 2：有错峰价 -->
+  <rect x="80" y="140" width="96" height="7" rx="3.5" fill="#33333d"/>
+  <circle cx="252" cy="144" r="4.6" fill="#2f9e63"/>
+  <rect x="262" y="140.5" width="24" height="7" rx="3.5" fill="#c9c9d3"/>
+  <rect x="294" y="140.5" width="24" height="7" rx="3.5" fill="#199a55"/>
+
+  <!-- 模型行 3：无错峰价，仅高峰倍率 -->
+  <rect x="80" y="178" width="60" height="7" rx="3.5" fill="#33333d"/>
+  <rect x="262" y="178.5" width="24" height="7" rx="3.5" fill="#c9c9d3"/>
+
+  <!-- 模型行 4：无错峰价，仅高峰倍率 -->
+  <rect x="80" y="216" width="84" height="7" rx="3.5" fill="#33333d"/>
+  <rect x="262" y="216.5" width="20" height="7" rx="3.5" fill="#c9c9d3"/>
+
+  <!-- 行内放大示意 -->
+  <rect x="392" y="96" width="208" height="60" rx="10" fill="#ffffff" stroke="#e6e6ee"/>
+  <rect x="404" y="112" width="78" height="8" rx="4" fill="#2a2a33"/>
+  <circle cx="500" cy="116" r="6" fill="#2f9e63"/>
+  <rect x="512" y="112" width="26" height="8" rx="4" fill="#c9c9d3"/>
+  <rect x="546" y="112" width="22" height="8" rx="4" fill="#199a55"/>
+  <rect x="404" y="130" width="120" height="5" rx="2.5" fill="#dcdce4"/>
+  <rect x="546" y="130" width="22" height="5" rx="2.5" fill="#dcdce4"/>
+
+  <rect x="392" y="176" width="150" height="9" rx="4.5" fill="#2a2a33"/>
+  <rect x="392" y="196" width="196" height="6" rx="3" fill="#cfcfd8"/>
+  <rect x="392" y="210" width="168" height="6" rx="3" fill="#dcdce4"/>
+  <rect x="392" y="224" width="118" height="6" rx="3" fill="#e4e4ea"/>
+
+  <circle cx="404" cy="252" r="4.6" fill="#2f9e63"/>
+  <rect x="414" y="248.5" width="88" height="7" rx="3.5" fill="#c9c9d3"/>
+  <rect x="512" y="248.5" width="20" height="7" rx="3.5" fill="#199a55"/>
+</svg>

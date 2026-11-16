@@ -1,0 +1,3 @@
+- insert:
+    - id: offpeak-models
+      name: '@local/dsh-offpeak-models'
