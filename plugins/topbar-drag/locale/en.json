@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Top bar window drag",
+    "description": "On macOS, press and hold anywhere on the top bar that is not a control—titles, space beside tabs, gaps between buttons, and header padding—to drag the whole window. Buttons, tabs, text fields and links still work as before; page content is untouched."
+  }
+}

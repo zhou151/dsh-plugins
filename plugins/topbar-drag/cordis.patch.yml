@@ -1,0 +1,3 @@
+- insert:
+    - id: topbar-drag
+      name: '@local/dsh-topbar-drag'
