@@ -21,6 +21,8 @@
 
 只注入一段 CSS：在 `html[data-platform='darwin'] #root [data-window-drag]` 下，把非交互的容器和留白设成 `-webkit-app-region: drag`，并保持交互元素及其后代为 no-drag。只在 macOS 桌面端生效，Windows 和普通 Web 不改。
 
+另一个会「让整个窗口都拖不动」的原因：`dsh-tool-todo-plus` 往 `body` 下挂了全屏、`pointer-events:none` 的 `#dsh-todo-plus-overlay`，而宿主把 `body > :not(#root)` 全部设成 no-drag；Chromium 按文档顺序叠加拖/不拖矩形，这些盖住全屏的 no-drag 层会把所有拖动区再减掉。本插件只把这些 overlay 的 app-region 还原为 initial，保留真实弹层/菜单的 no-drag。
+
 ## 已知限制
 
 - 仅 macOS Desktop；Windows 自己的标题栏规则不在这里处理。

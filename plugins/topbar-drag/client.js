@@ -80,6 +80,15 @@ html[data-platform='darwin'] #root [data-window-drag] :not(
 html[data-platform='darwin'] #root header[data-window-drag] nav > span[tabindex] > span {
   -webkit-app-region: drag;
 }
+
+/* dsh-tool-todo-plus appends two full-viewport pointer-events:none layers to
+   body. The host's body > :not(#root) no-drag rule makes those layers subtract
+   the whole window from the draggable region (Chromium applies drag/no-drag
+   rects in document order). Neutralize only those known overlay ids; real
+   portals and menus keep their no-drag. */
+html[data-platform='darwin'] body > #dsh-todo-plus-overlay {
+  -webkit-app-region: initial !important;
+}
 `
 
     return {
